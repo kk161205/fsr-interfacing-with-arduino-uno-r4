@@ -1,8 +1,11 @@
 #include <Arduino.h>
+int fsrPin = A0;
 void setup() {
-// write your initialization code here
+    Serial.begin(9600);
 }
 
 void loop() {
-// write your code here
+    int fsrValue = analogRead(fsrPin);
+    Serial.println(fsrValue);
+    delay(300);
 }
