@@ -40,11 +40,8 @@ Note: the project contains an environment named `uno_r4_wifi`. If you have a non
 Quick calibration
 1. With no force applied, record the unloaded raw value (min).
 2. Press firmly (or apply a known weight), record the maximum raw value (max).
-3. Map readings to 0–100% using linear scaling in code, e.g.:
 
-  int mapped = map(reading, min, max, 0, 100);
-
-4. Optionally smooth values by averaging multiple samples.
+3. Optionally smooth values by averaging multiple samples.
 
 Troubleshooting
 - Nothing in Serial Monitor: confirm `Serial.begin()` baud matches the monitor speed (9600), and select the correct COM port.
