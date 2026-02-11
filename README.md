@@ -11,6 +11,7 @@ Hardware required
 - Force Sensing Resistor (FSR)
 - 10 kΩ resistor (recommended as pull-down)
 - Breadboard and jumper wires
+- 
 
 Wiring (recommended voltage-divider / pull-down configuration)
 
