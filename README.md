@@ -27,27 +27,31 @@ Explanation:
 Code notes (`src/main.cpp`)
 - The example sets `fsrPin = A0` and repeatedly calls `analogRead(fsrPin)`.
 - The sketch prints raw ADC values to the serial port at 9600 baud (see `Serial.begin(9600)`).
-- ADC resolution depends on the core/board. On classic AVR Uno boards the range is 0–1023; for Uno R4 consult the board documentation (but the reading logic and calibration approach below are the same).
+- The Arduino Uno R4's ADC defaults to 10-bit resolution (0–1023) for compatibility with classic Uno examples. [1, 6] However, it supports up to 14-bit resolution (0–16383) for much higher precision. [2, 5] To get the best results, you can add `analogReadResolution(14);` to your `setup()` function.
 - Adjust `delay(300)` in the `loop()` to change sampling frequency.
 
 PlatformIO usage
-- Build: pio run -e uno_r4_wifi
-- Upload: pio run -e uno_r4_wifi -t upload
-- Monitor (auto-detect port): pio device monitor -b 9600
+This project is configured for both the Uno R4 WiFi and the non-WiFi (Minima) boards.
 
-Note: the project contains an environment named `uno_r4_wifi`. If you have a non‑WiFi Uno R4, rename or add an environment for `uno_r4` (board name: `uno_r4`).
+Choose the correct environment for your board:
+- For **Uno R4 WiFi**: `pio run -e uno_r4_wifi`
+- For **Uno R4 Minima**: `pio run -e uno_r4`
+
+To upload the code, add the `-t upload` flag:
+- `pio run -e uno_r4_wifi -t upload`
+
+- Monitor (auto-detect port): pio device monitor -b 9600
 
 Quick calibration
 1. With no force applied, record the unloaded raw value (min).
 2. Press firmly (or apply a known weight), record the maximum raw value (max).
-
 3. Optionally smooth values by averaging multiple samples.
 
 Troubleshooting
 - Nothing in Serial Monitor: confirm `Serial.begin()` baud matches the monitor speed (9600), and select the correct COM port.
 - Noisy values: add averaging (collect N samples and take the mean) and/or a small capacitor across the FSR if needed.
 - Values stuck at min/max: check wiring and ensure the pull-down resistor is present and correctly connected.
-- Wrong board selected: if upload fails, confirm `board` in `platformio.ini` matches your Uno R4 variant (`uno_r4` vs `uno_r4_wifi`).
+- Upload fails: ensure you are using the correct PlatformIO environment (`-e uno_r4_wifi` or `-e uno_r4`) for your specific board.
 
 Extras and next steps
 - Add a mapping function to convert raw ADC values to force (N) if you have a calibration curve for your specific FSR.
